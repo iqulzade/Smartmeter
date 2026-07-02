@@ -8,8 +8,8 @@ import { api, ApiError } from "@/lib/api";
 import { getAccessToken, clearTokens } from "@/lib/auth";
 
 /**
- * Inject provider HTML and execute its <script> tags. Setting innerHTML alone
- * does not run scripts, so we recreate each script node.
+ * Inject provider HTML and execute its <script> tags. Used only as a fallback
+ * when the provider does not return a hosted payment page URL.
  */
 function injectWithScripts(container: HTMLElement, html: string) {
   container.innerHTML = `<div id="iyzipay-checkout-form" class="responsive"></div>${html}`;
@@ -39,6 +39,12 @@ export default function PayInvoicePage() {
       try {
         const res = await api.payInvoice(id, token);
         if (!active) return;
+        // Preferred: redirect to İyzico's hosted payment page (most reliable).
+        if (res.page_url) {
+          window.location.href = res.page_url;
+          return;
+        }
+        // Fallback: embed the checkout form inline.
         if (formRef.current) injectWithScripts(formRef.current, res.form_content);
       } catch (err) {
         if (err instanceof ApiError && err.status === 401) {
@@ -73,7 +79,8 @@ export default function PayInvoicePage() {
         <p className="eyebrow">Ödeme</p>
         <h1 className="mt-2 font-display text-2xl font-bold tracking-tight text-ink">Güvenli Ödeme</h1>
         <p className="mt-2 text-sm text-ink-soft">
-          Kart bilgileriniz İyzico tarafından işlenir; platforma iletilmez.
+          Ödeme sayfasına yönlendiriliyorsunuz. Kart bilgileriniz İyzico tarafından işlenir; platforma
+          iletilmez.
         </p>
 
         {error && (
@@ -86,8 +93,8 @@ export default function PayInvoicePage() {
           <div className="mt-6 h-64 animate-pulse rounded-2xl border border-line bg-surface-2" />
         )}
 
-        {/* Provider form renders here (İyzico Checkout Form / mock). */}
-        <div ref={formRef} className="mt-6 rounded-2xl border border-line bg-surface p-5" />
+        {/* Fallback inline form renders here if no hosted page URL is returned. */}
+        <div ref={formRef} className="mt-6" />
       </main>
     </div>
   );

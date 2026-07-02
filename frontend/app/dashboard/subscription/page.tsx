@@ -117,6 +117,12 @@ function SubscriptionInner() {
     setCheckoutOpen(true);
     try {
       const res = await api.startPremiumCheckout(token);
+      // Preferred: redirect to İyzico's hosted payment page (most reliable).
+      if (res.page_url) {
+        window.location.href = res.page_url;
+        return;
+      }
+      // Fallback: embed the checkout form inline.
       if (formRef.current) injectWithScripts(formRef.current, res.form_content);
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {
