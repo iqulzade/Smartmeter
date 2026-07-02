@@ -1,0 +1,8 @@
+.env
+.env.*
+*_test.go
+test/
+*.out
+coverage.*
+*.md
+.git

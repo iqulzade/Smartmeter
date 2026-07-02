@@ -1,0 +1,1349 @@
+basePath: /api/v1
+definitions:
+  github_com_smartmeter_backend_internal_models.AccountType:
+    enum:
+    - individual
+    - site
+    - business
+    - enterprise
+    type: string
+    x-enum-varnames:
+    - AccountIndividual
+    - AccountSite
+    - AccountBusiness
+    - AccountEnterprise
+  github_com_smartmeter_backend_internal_models.Feature:
+    enum:
+    - lstm_forecast
+    - anomaly_detection
+    - pdf_report
+    - renewable_module
+    - multi_meter
+    type: string
+    x-enum-varnames:
+    - FeatureLSTMForecast
+    - FeatureAnomalyDetection
+    - FeaturePDFReport
+    - FeatureRenewableModule
+    - FeatureMultiMeter
+  github_com_smartmeter_backend_internal_models.InvoiceStatus:
+    enum:
+    - paid
+    - unpaid
+    - overdue
+    type: string
+    x-enum-varnames:
+    - InvoiceStatusPaid
+    - InvoiceStatusUnpaid
+    - InvoiceStatusOverdue
+  github_com_smartmeter_backend_internal_models.Meter:
+    properties:
+      building_id:
+        type: string
+      created_at:
+        type: string
+      id:
+        type: string
+      installation_date:
+        type: string
+      is_smart:
+        type: boolean
+      manufacturer:
+        type: string
+      ownership_verified:
+        type: boolean
+      ownership_verified_at:
+        type: string
+      serial_number:
+        type: string
+      site_id:
+        type: string
+      user_id:
+        type: string
+      utility_type:
+        $ref: '#/definitions/github_com_smartmeter_backend_internal_models.UtilityType'
+    type: object
+  github_com_smartmeter_backend_internal_models.Notification:
+    properties:
+      body:
+        type: string
+      created_at:
+        type: string
+      id:
+        type: string
+      is_read:
+        type: boolean
+      read_at:
+        type: string
+      title:
+        type: string
+      type:
+        $ref: '#/definitions/github_com_smartmeter_backend_internal_models.NotificationType'
+    type: object
+  github_com_smartmeter_backend_internal_models.NotificationType:
+    enum:
+    - payment_success
+    - payment_failed
+    - ownership_verified
+    - invoice_issued
+    - premium_activated
+    type: string
+    x-enum-varnames:
+    - NotificationPaymentSuccess
+    - NotificationPaymentFailed
+    - NotificationOwnershipVerified
+    - NotificationInvoiceIssued
+    - NotificationPremiumActivated
+  github_com_smartmeter_backend_internal_models.Plan:
+    enum:
+    - free
+    - premium
+    - site
+    - business
+    - enterprise
+    type: string
+    x-enum-varnames:
+    - PlanFree
+    - PlanPremium
+    - PlanSite
+    - PlanBusiness
+    - PlanEnterprise
+  github_com_smartmeter_backend_internal_models.Reading:
+    properties:
+      meter_id:
+        type: string
+      source:
+        type: string
+      time:
+        type: string
+      unit:
+        type: string
+      value:
+        type: number
+    type: object
+  github_com_smartmeter_backend_internal_models.Role:
+    enum:
+    - user
+    - admin
+    type: string
+    x-enum-varnames:
+    - RoleUser
+    - RoleAdmin
+  github_com_smartmeter_backend_internal_models.Subscription:
+    properties:
+      created_at:
+        type: string
+      current_period_end:
+        type: string
+      current_period_start:
+        type: string
+      id:
+        type: string
+      plan:
+        $ref: '#/definitions/github_com_smartmeter_backend_internal_models.Plan'
+      status:
+        $ref: '#/definitions/github_com_smartmeter_backend_internal_models.SubscriptionStatus'
+      updated_at:
+        type: string
+      user_id:
+        type: string
+    type: object
+  github_com_smartmeter_backend_internal_models.SubscriptionStatus:
+    enum:
+    - trialing
+    - active
+    - past_due
+    - canceled
+    type: string
+    x-enum-varnames:
+    - SubStatusTrialing
+    - SubStatusActive
+    - SubStatusPastDue
+    - SubStatusCanceled
+  github_com_smartmeter_backend_internal_models.User:
+    properties:
+      account_type:
+        $ref: '#/definitions/github_com_smartmeter_backend_internal_models.AccountType'
+      created_at:
+        type: string
+      deletion_requested_at:
+        type: string
+      email:
+        type: string
+      full_name:
+        type: string
+      id:
+        type: string
+      is_active:
+        type: boolean
+      phone:
+        type: string
+      role:
+        $ref: '#/definitions/github_com_smartmeter_backend_internal_models.Role'
+      site_id:
+        type: string
+      totp_enabled:
+        type: boolean
+      updated_at:
+        type: string
+    type: object
+  github_com_smartmeter_backend_internal_models.UtilityType:
+    enum:
+    - electricity
+    - water
+    - natural_gas
+    type: string
+    x-enum-varnames:
+    - UtilityElectricity
+    - UtilityWater
+    - UtilityNaturalGas
+  github_com_smartmeter_backend_internal_platform_web.ErrorResponse:
+    properties:
+      error:
+        type: string
+      message:
+        type: string
+    type: object
+  github_com_smartmeter_backend_internal_platform_web.MessageResponse:
+    properties:
+      message:
+        type: string
+    type: object
+  internal_auth.ChangePasswordRequest:
+    properties:
+      current_password:
+        type: string
+      new_password:
+        type: string
+    type: object
+  internal_auth.LoginRequest:
+    properties:
+      email:
+        example: ahmet@example.com
+        type: string
+      password:
+        example: Sifre123
+        type: string
+    type: object
+  internal_auth.RefreshRequest:
+    properties:
+      refresh_token:
+        type: string
+    type: object
+  internal_auth.RegisterRequest:
+    properties:
+      account_type:
+        example: individual
+        type: string
+      email:
+        example: ahmet@example.com
+        type: string
+      full_name:
+        example: Ahmet Yılmaz
+        type: string
+      password:
+        example: Sifre123
+        type: string
+      phone:
+        example: "5551112233"
+        type: string
+    type: object
+  internal_auth.TOTPSetupResponse:
+    properties:
+      secret:
+        type: string
+      url:
+        type: string
+    type: object
+  internal_auth.TOTPVerifyRequest:
+    properties:
+      code:
+        example: "123456"
+        type: string
+    type: object
+  internal_auth.TokenResponse:
+    properties:
+      access_token:
+        type: string
+      expires_in:
+        type: integer
+      refresh_token:
+        type: string
+    type: object
+  internal_invoice.InvoiceView:
+    properties:
+      building_name:
+        type: string
+      city_name:
+        type: string
+      consumption:
+        type: number
+      created_at:
+        type: string
+      currency:
+        type: string
+      due_date:
+        type: string
+      fixed_charge:
+        type: number
+      id:
+        type: string
+      invoice_number:
+        type: string
+      issued_at:
+        type: string
+      meter_id:
+        type: string
+      paid_at:
+        type: string
+      period_end:
+        type: string
+      period_start:
+        type: string
+      serial_number:
+        type: string
+      site_name:
+        type: string
+      status:
+        $ref: '#/definitions/github_com_smartmeter_backend_internal_models.InvoiceStatus'
+      subtotal:
+        type: number
+      tax_amount:
+        type: number
+      tax_rate:
+        type: number
+      total:
+        type: number
+      unit:
+        type: string
+      unit_price:
+        type: number
+      utility_type:
+        $ref: '#/definitions/github_com_smartmeter_backend_internal_models.UtilityType'
+    type: object
+  internal_meter.AddReadingRequest:
+    properties:
+      time:
+        type: string
+      value:
+        example: 12.5
+        type: number
+    type: object
+  internal_meter.BucketPoint:
+    properties:
+      bucket:
+        type: string
+      value:
+        type: number
+    type: object
+  internal_meter.MeterView:
+    properties:
+      building_name:
+        type: string
+      city_name:
+        type: string
+      district_name:
+        type: string
+      id:
+        type: string
+      installation_date:
+        type: string
+      is_smart:
+        type: boolean
+      manufacturer:
+        type: string
+      ownership_verified:
+        type: boolean
+      serial_number:
+        type: string
+      site_name:
+        type: string
+      unit:
+        type: string
+      utility_type:
+        $ref: '#/definitions/github_com_smartmeter_backend_internal_models.UtilityType'
+    type: object
+  internal_meter.SeriesResponse:
+    properties:
+      bucket:
+        type: string
+      currency:
+        type: string
+      from:
+        type: string
+      meter_id:
+        type: string
+      points:
+        items:
+          $ref: '#/definitions/internal_meter.BucketPoint'
+        type: array
+      to:
+        type: string
+      unit:
+        type: string
+      unit_price:
+        type: number
+    type: object
+  internal_meter.SummaryResponse:
+    properties:
+      count:
+        type: integer
+      from:
+        type: string
+      meter_id:
+        type: string
+      to:
+        type: string
+      total:
+        type: number
+      unit:
+        type: string
+    type: object
+  internal_meter.VerifyOwnershipRequest:
+    properties:
+      identity_number:
+        example: "10000000146"
+        type: string
+      subscriber_no:
+        example: TR-4412-8890
+        type: string
+    type: object
+  internal_meter.VerifyOwnershipResponse:
+    properties:
+      message:
+        type: string
+      verified:
+        type: boolean
+    type: object
+  internal_notification.ListResponse:
+    properties:
+      notifications:
+        items:
+          $ref: '#/definitions/github_com_smartmeter_backend_internal_models.Notification'
+        type: array
+      unread:
+        type: integer
+    type: object
+  internal_notification.RegisterDeviceRequest:
+    properties:
+      platform:
+        type: string
+      token:
+        type: string
+    type: object
+  internal_notification.UnreadResponse:
+    properties:
+      unread:
+        type: integer
+    type: object
+  internal_payment.StartResponse:
+    properties:
+      form_content:
+        type: string
+      page_url:
+        type: string
+      payment_id:
+        type: string
+    type: object
+  internal_user.SubscriptionResponse:
+    properties:
+      features:
+        items:
+          $ref: '#/definitions/github_com_smartmeter_backend_internal_models.Feature'
+        type: array
+      subscription:
+        $ref: '#/definitions/github_com_smartmeter_backend_internal_models.Subscription'
+    type: object
+  internal_user.UpdateProfileRequest:
+    properties:
+      full_name:
+        example: Ahmet Yılmaz
+        type: string
+      phone:
+        example: "5551112233"
+        type: string
+    type: object
+  internal_user.UpdateRoleRequest:
+    properties:
+      role:
+        allOf:
+        - $ref: '#/definitions/github_com_smartmeter_backend_internal_models.Role'
+        example: admin
+    type: object
+  internal_user.UpdateStatusRequest:
+    properties:
+      is_active:
+        type: boolean
+    type: object
+  internal_user.UserListResponse:
+    properties:
+      limit:
+        type: integer
+      offset:
+        type: integer
+      total:
+        type: integer
+      users:
+        items:
+          $ref: '#/definitions/github_com_smartmeter_backend_internal_models.User'
+        type: array
+    type: object
+info:
+  contact: {}
+  description: Türkiye pazarına yönelik akıllı sayaç yönetim platformu API'si.
+  title: SmartMeter API
+  version: "1.0"
+paths:
+  /admin/users:
+    get:
+      parameters:
+      - description: Page size (max 100)
+        in: query
+        name: limit
+        type: integer
+      - description: Offset
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_user.UserListResponse'
+      security:
+      - BearerAuth: []
+      summary: List users (admin)
+      tags:
+      - admin
+  /admin/users/{id}:
+    get:
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_models.User'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_platform_web.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get a user by id (admin)
+      tags:
+      - admin
+  /admin/users/{id}/role:
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: New role
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_user.UpdateRoleRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_platform_web.MessageResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_platform_web.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Change a user's role (admin)
+      tags:
+      - admin
+  /admin/users/{id}/status:
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Active flag
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_user.UpdateStatusRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_platform_web.MessageResponse'
+      security:
+      - BearerAuth: []
+      summary: Activate/deactivate a user (admin)
+      tags:
+      - admin
+  /auth/change-password:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Old and new password
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_auth.ChangePasswordRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_platform_web.MessageResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_platform_web.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Change password
+      tags:
+      - auth
+  /auth/login:
+    post:
+      consumes:
+      - application/json
+      description: Authenticates a user. If MFA is enabled returns a TOTP challenge.
+      parameters:
+      - description: Credentials
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_auth.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_auth.TokenResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_platform_web.ErrorResponse'
+      summary: Log in
+      tags:
+      - auth
+  /auth/refresh:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Refresh token
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_auth.RefreshRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_auth.TokenResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_platform_web.ErrorResponse'
+      summary: Rotate tokens
+      tags:
+      - auth
+  /auth/register:
+    post:
+      consumes:
+      - application/json
+      description: Creates an account (individual/business/site) on the free plan
+        and returns tokens.
+      parameters:
+      - description: Registration data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_auth.RegisterRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/internal_auth.TokenResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_platform_web.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_platform_web.ErrorResponse'
+      summary: Register a new user
+      tags:
+      - auth
+  /auth/totp/disable:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Current TOTP code
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_auth.TOTPVerifyRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_platform_web.MessageResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_platform_web.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Disable TOTP
+      tags:
+      - auth
+  /auth/totp/enable:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: TOTP code
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_auth.TOTPVerifyRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_platform_web.MessageResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_platform_web.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Confirm and enable TOTP
+      tags:
+      - auth
+  /auth/totp/setup:
+    post:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_auth.TOTPSetupResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_platform_web.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Begin TOTP enrolment
+      tags:
+      - auth
+  /auth/totp/verify-login:
+    post:
+      consumes:
+      - application/json
+      description: Verifies the TOTP code using the partial token from login.
+      parameters:
+      - description: TOTP code
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_auth.TOTPVerifyRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_auth.TokenResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_platform_web.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Complete MFA login
+      tags:
+      - auth
+  /invoices:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/internal_invoice.InvoiceView'
+            type: array
+      security:
+      - BearerAuth: []
+      summary: List my invoices
+      tags:
+      - invoice
+  /invoices/{id}:
+    get:
+      parameters:
+      - description: Invoice ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_invoice.InvoiceView'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_platform_web.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get an invoice with its full charge breakdown
+      tags:
+      - invoice
+  /invoices/{id}/pay:
+    post:
+      parameters:
+      - description: Invoice ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_payment.StartResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_platform_web.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_platform_web.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Start paying an invoice (hosted checkout)
+      tags:
+      - payment
+  /me:
+    delete:
+      description: Deactivates the account immediately; personal data is purged within
+        30 days.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_platform_web.MessageResponse'
+      security:
+      - BearerAuth: []
+      summary: Request KVKK account deletion
+      tags:
+      - user
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_models.User'
+      security:
+      - BearerAuth: []
+      summary: Current user profile
+      tags:
+      - user
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: Profile fields
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_user.UpdateProfileRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_models.User'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_platform_web.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Update profile
+      tags:
+      - user
+  /me/subscription:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_user.SubscriptionResponse'
+      security:
+      - BearerAuth: []
+      summary: Current subscription & features
+      tags:
+      - user
+  /meters:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/internal_meter.MeterView'
+            type: array
+      security:
+      - BearerAuth: []
+      summary: List my meters
+      tags:
+      - meter
+  /meters/{id}:
+    get:
+      parameters:
+      - description: Meter ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_models.Meter'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_platform_web.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get a meter
+      tags:
+      - meter
+  /meters/{id}/readings:
+    get:
+      parameters:
+      - description: Meter ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: RFC3339 start (default now-7d)
+        in: query
+        name: from
+        type: string
+      - description: RFC3339 end (default now)
+        in: query
+        name: to
+        type: string
+      - description: 15 minutes | 1 hour | 1 day (default 1 hour)
+        in: query
+        name: bucket
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_meter.SeriesResponse'
+      security:
+      - BearerAuth: []
+      summary: Time-bucketed consumption series
+      tags:
+      - meter
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Meter ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Reading
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_meter.AddReadingRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_platform_web.MessageResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_platform_web.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Add a manual meter reading
+      tags:
+      - meter
+  /meters/{id}/readings/latest:
+    get:
+      parameters:
+      - description: Meter ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_models.Reading'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_platform_web.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Latest reading (near real-time)
+      tags:
+      - meter
+  /meters/{id}/report.pdf:
+    get:
+      parameters:
+      - description: Meter ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: day | week | month | year (default year)
+        in: query
+        name: range
+        type: string
+      produces:
+      - application/pdf
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: file
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_platform_web.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Download a consumption report (PDF, Premium)
+      tags:
+      - meter
+  /meters/{id}/series:
+    get:
+      parameters:
+      - description: Meter ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: day | week | month | year (default week)
+        in: query
+        name: range
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_meter.SeriesResponse'
+      security:
+      - BearerAuth: []
+      summary: Consumption series for a coarse range
+      tags:
+      - meter
+  /meters/{id}/summary:
+    get:
+      parameters:
+      - description: Meter ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: RFC3339 start (default now-30d)
+        in: query
+        name: from
+        type: string
+      - description: RFC3339 end (default now)
+        in: query
+        name: to
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_meter.SummaryResponse'
+      security:
+      - BearerAuth: []
+      summary: Consumption summary for a period
+      tags:
+      - meter
+  /meters/{id}/verify-ownership:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Meter ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Identity + subscriber no
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_meter.VerifyOwnershipRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_meter.VerifyOwnershipResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_platform_web.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Verify meter ownership via E-Devlet
+      tags:
+      - meter
+  /notifications:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_notification.ListResponse'
+      security:
+      - BearerAuth: []
+      summary: List my notifications (with unread count)
+      tags:
+      - notification
+  /notifications/{id}/read:
+    post:
+      parameters:
+      - description: Notification ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_platform_web.MessageResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_platform_web.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Mark a notification read
+      tags:
+      - notification
+  /notifications/devices:
+    delete:
+      consumes:
+      - application/json
+      parameters:
+      - description: Device token
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/internal_notification.RegisterDeviceRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_platform_web.MessageResponse'
+      security:
+      - BearerAuth: []
+      summary: Unregister a push device token
+      tags:
+      - notification
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Device token
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/internal_notification.RegisterDeviceRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_platform_web.MessageResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_platform_web.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Register a push device token
+      tags:
+      - notification
+  /notifications/read-all:
+    post:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_platform_web.MessageResponse'
+      security:
+      - BearerAuth: []
+      summary: Mark all notifications read
+      tags:
+      - notification
+  /notifications/unread-count:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_notification.UnreadResponse'
+      security:
+      - BearerAuth: []
+      summary: Unread notification count (badge)
+      tags:
+      - notification
+  /payments/iyzico/callback:
+    post:
+      consumes:
+      - application/x-www-form-urlencoded
+      parameters:
+      - description: Checkout Form token
+        in: formData
+        name: token
+        required: true
+        type: string
+      responses:
+        "302":
+          description: Found
+      summary: Payment provider callback (İyzico)
+      tags:
+      - payment
+  /subscriptions/premium/checkout:
+    post:
+      description: Individual accounts only. Charges the fixed monthly Premium price
+        via İyzico.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_payment.StartResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_platform_web.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/github_com_smartmeter_backend_internal_platform_web.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Start a Premium subscription purchase (hosted checkout)
+      tags:
+      - payment
+securityDefinitions:
+  BearerAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

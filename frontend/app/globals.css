@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+/* ============================================================
+   SmartMeter design tokens
+   Direction: ink-on-paper, precise and high-contrast. Boldness is
+   spent in one place — the tri-utility accent system (electricity /
+   water / gas) and the live consumption pulse. Everything else stays
+   quiet. Accents are reserved for data & utility identity; generic
+   CTAs are ink (near-black), not colored.
+   ============================================================ */
+
+:root {
+  color-scheme: light;
+
+  --paper: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #eef1f5;
+  --ink: #0c1322;
+  --ink-soft: #39414f;
+  --muted: #5a6472;
+  --line: #e3e7ec;
+  --line-strong: #cfd5dd;
+
+  /* Utility identity (the signature) */
+  --elec: #e8930c;  /* electricity — amber */
+  --water: #0ea5a4; /* water — teal */
+  --gas: #ec5b2e;   /* natural gas — ember */
+
+  --success: #15a34a;
+  --danger: #d92d20;
+
+  /* Solid contrasting surface for primary actions / CTA. It inverts in dark
+     mode (light pill on dark page), so primary controls stay legible. */
+  --solid: #0c1322;
+  --on-solid: #ffffff;
+
+  --ring: #0c1322;
+  --shadow-color: rgba(12, 19, 34, 0.38);
+  --pulse-grid: rgba(12, 19, 34, 0.06);
+  --radius: 14px;
+}
+
+/* Dark theme — overrides the token values only; every component consumes the
+   tokens via Tailwind utilities, so the whole UI adapts without dark: classes. */
+.dark {
+  color-scheme: dark;
+
+  --paper: #0b0f17;
+  --surface: #131a27;
+  --surface-2: #1d2533;
+  --ink: #eaeef4;
+  --ink-soft: #aab4c2;
+  --muted: #828d9d;
+  --line: #232d3d;
+  --line-strong: #36435a;
+
+  /* Slightly brighter accents read better on a dark ground. */
+  --elec: #f5a623;
+  --water: #2dd4bf;
+  --gas: #ff7d54;
+
+  --success: #34d058;
+  --danger: #f56b66;
+
+  --solid: #eaeef4;
+  --on-solid: #0b0f17;
+
+  --ring: #8893a3;
+  --shadow-color: rgba(0, 0, 0, 0.55);
+  --pulse-grid: rgba(255, 255, 255, 0.06);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-elec: var(--elec);
+  --color-water: var(--water);
+  --color-gas: var(--gas);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-solid: var(--solid);
+  --color-on-solid: var(--on-solid);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --radius-card: var(--radius);
+}
+
+* {
+  border-color: var(--line);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Display face: technical grotesque, tight tracking for headlines. */
+.font-display {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Tabular figures for live readings / data. */
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Eyebrow label — small, spaced, used to encode section meaning. */
+.eyebrow {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+::selection {
+  background: var(--solid);
+  color: var(--on-solid);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
